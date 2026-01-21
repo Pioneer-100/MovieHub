@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Inter:wght@400;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+/* Container */
+.movie-card-container {
+  /* min-height: 100vh; */
+  /* background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  padding: 10px;
+  position: relative;
+  /* overflow: hidden; */
+}
+
+/* Ambient light effect - removed as it was full screen */
+.ambient-light {
+  display: none;
+}
+
+/* Main card wrapper */
+.movie-card {
+  width: 300px;
+  height: 450px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+  cursor: pointer;
+}
+
+/* Card inner container */
+.card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.3s ease;
+  background: #000;
+}
+
+.movie-card.hovered .card-inner {
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), 0 0 100px rgba(230, 57, 70, 0.3);
+}
+
+/* Poster background */
+.poster-background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  color: rgba(255, 255, 255, 0.1);
+  font-weight: bold;
+  letter-spacing: 8px;
+  transition: transform 0.3s ease;
+}
+
+/* Gradient overlay */
+.gradient-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 50%, transparent 100%);
+  transition: transform 0.3s ease;
+}
+
+/* Shine effect */
+.shine-effect {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  transition: background 0.3s ease;
+}
+
+/* Card content */
+.card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  transition: transform 0.3s ease;
+  z-index: 10;
+}
+
+/* Rating badge */
+.rating-badge {
+  display: inline-block;
+  background: rgba(230, 57, 70, 0.9);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(10px);
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.4);
+  color: #fff;
+}
+
+/* Movie title */
+.movie-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: #ffffff;
+  margin: 0 0 12px 0;
+  line-height: 1.1;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  letter-spacing: -0.5px;
+}
+
+/* Metadata */
+.movie-metadata {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: 'Inter', sans-serif;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+/* Description */
+.movie-description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 24px 0;
+  font-family: 'Inter', sans-serif;
+  opacity: 0.9;
+  transition: opacity 0.3s ease;
+}
+
+.movie-card.hovered .movie-description {
+  opacity: 1;
+}
+
+/* Button group */
+.button-group {
+  display: flex;
+  gap: 12px;
+  opacity: 0.8;
+  transform: translateY(5px);
+  transition: all 0.3s ease;
+}
+
+.movie-card.hovered .button-group {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Primary button */
+.btn-primary {
+  background: #e63946;
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(230, 57, 70, 0.3);
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(230, 57, 70, 0.4);
+}
+
+/* Secondary button */
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Decorative border */
+.card-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  opacity: 0.5;
+  transition: opacity 0.3s ease;
+}
+
+.movie-card.hovered .card-border {
+  opacity: 1;
+}
+
+/* Floating particles */
+.floating-particle {
+  position: absolute;
+  right: -20px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(230, 57, 70, 0.4);
+  transition: transform 0.1s ease-out;
+  box-shadow: 0 0 20px rgba(230, 57, 70, 0.5);
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { 
+    opacity: 1; 
+  }
+  50% { 
+    opacity: 0.6; 
+  }
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateZ(calc(var(--z) * 1px)) translateY(0); 
+  }
+  50% { 
+    transform: translateZ(calc(var(--z) * 1px)) translateY(-10px); 
+  }
+}
